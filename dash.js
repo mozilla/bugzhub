@@ -649,6 +649,24 @@ let bugLists = new Map([
         ],
       }
     ],
+    ["untriaged, remote settings",
+      {
+        columns: ["assignee", "title", "project", "whiteboard"],
+        searches: [
+          ...remoteSettingsBugzillaProjects.map(p => ({
+            search: {
+              type: "bugzillaComponent",
+              product: p.product,
+              component: p.component,
+            },
+            filters: {
+              open: true,
+              customFilter: (b) => b.priority === null && !b.needinfo,
+            },
+          })),
+        ],
+      }
+    ],
   ])],
 ]);
 
